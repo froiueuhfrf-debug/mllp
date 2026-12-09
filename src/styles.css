@@ -1252,6 +1252,8 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
   --glass: oklch(1 0 0 / 7%);
   --glass-strong: oklch(1 0 0 / 12%);
   --glass-border: oklch(1 0 0 / 14%);
+  --backdrop-blur: 72px;
+  --backdrop-dim: oklch(0.16 0.005 150 / 64%);
 }
 
 .solvik-paper {
@@ -1329,21 +1331,19 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 @layer components {
   .solvik-backdrop {
     position: fixed;
-    /* The ribbon's focal point is at 43.5% of the artwork; a 115% canvas
-       anchored to the top places that point at 50% of the visible screen. */
-    inset: 0 0 -15%;
+    /* Overscan keeps the blurred artwork from exposing edges on any viewport. */
+    inset: calc(var(--backdrop-blur) * -2);
     z-index: 0;
     pointer-events: none;
     background-size: cover;
-    background-position: center top;
+    background-position: center;
+    filter: blur(var(--backdrop-blur)) saturate(75%);
   }
   .solvik-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 120%, transparent 30%, oklch(0.18 0.012 20 / 55%) 75%),
-      linear-gradient(180deg, oklch(0.2 0.012 20 / 35%), oklch(0.16 0.01 20 / 55%));
+    background: var(--backdrop-dim);
   }
 
   .glass {
