@@ -1493,6 +1493,7 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
     --dock-teal: oklch(0.65 0.11 195);
     --dock-slate: oklch(0.55 0.03 250);
     --dock-orange: oklch(0.68 0.17 50);
+    --dock-pink: oklch(0.66 0.2 350);
     position: relative;
     display: flex;
     align-items: flex-start;
@@ -1543,6 +1544,7 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
   .dock-item[data-tone="teal"] .dock-tile { --tone: var(--dock-teal); }
   .dock-item[data-tone="slate"] .dock-tile { --tone: var(--dock-slate); }
   .dock-item[data-tone="orange"] .dock-tile { --tone: var(--dock-orange); }
+  .dock-item[data-tone="pink"] .dock-tile { --tone: var(--dock-pink); }
   .dock-item:active .dock-tile { filter: brightness(.82); }
   .dock-item:focus-visible .dock-tile { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary); }
 

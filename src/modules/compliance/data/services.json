@@ -1,0 +1,5464 @@
+[
+ {
+  "id": "svc-01",
+  "category": "Accounting & bookkeeping",
+  "name": "Monthly bookkeeping",
+  "base_fee": 3000,
+  "sla_days": 7,
+  "checklist": [
+   "Bank statements",
+   "Sales and purchase invoices",
+   "Expense vouchers"
+  ],
+  "description": "Monthly bookkeeping. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "software",
+    "label": "Accounting software in use",
+    "type": "select",
+    "options": [
+     "Tally",
+     "Zoho Books",
+     "QuickBooks",
+     "Excel or manual",
+     "None yet"
+    ],
+    "required": true
+   },
+   {
+    "key": "volume",
+    "label": "Transactions per month",
+    "type": "select",
+    "options": [
+     "Under 50",
+     "50 to 200",
+     "200 to 1000",
+     "Over 1000"
+    ],
+    "required": true
+   },
+   {
+    "key": "banks",
+    "label": "Number of bank accounts",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "period",
+    "label": "Period to be covered (for example Apr 2026 to Mar 2027)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "gst",
+    "label": "Is the business GST registered?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Bank statements",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Sales and purchase invoices",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Expense vouchers",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Ledgers set up or updated",
+   "Bank and party reconciliation",
+   "Review for errors and gaps",
+   "Reports prepared",
+   "Reports shared with client"
+  ],
+  "renewable": "monthly",
+  "portal": [
+   {
+    "section": "Client and period",
+    "fields": [
+     {
+      "label": "Business name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN",
+      "src": "firm.pan"
+     },
+     {
+      "label": "GSTIN",
+      "src": "firm.gstin"
+     },
+     {
+      "label": "Period covered",
+      "src": "ans.period"
+     }
+    ]
+   },
+   {
+    "section": "Books set-up",
+    "fields": [
+     {
+      "label": "Accounting software",
+      "src": "ans.software"
+     },
+     {
+      "label": "Transactions per month",
+      "src": "ans.volume"
+     },
+     {
+      "label": "Bank accounts",
+      "src": "ans.banks"
+     },
+     {
+      "label": "Bank statements",
+      "src": "doc:bank|statement"
+     },
+     {
+      "label": "Ledgers and vouchers",
+      "src": "doc:ledger|voucher|invoice|register"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-02",
+  "category": "Accounting & bookkeeping",
+  "name": "Accounting clean-up and reconciliation",
+  "base_fee": 8000,
+  "sla_days": 10,
+  "checklist": [
+   "Previous year books",
+   "Bank statements",
+   "Ledger export"
+  ],
+  "description": "Accounting clean-up and reconciliation. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "software",
+    "label": "Accounting software in use",
+    "type": "select",
+    "options": [
+     "Tally",
+     "Zoho Books",
+     "QuickBooks",
+     "Excel or manual",
+     "None yet"
+    ],
+    "required": true
+   },
+   {
+    "key": "volume",
+    "label": "Transactions per month",
+    "type": "select",
+    "options": [
+     "Under 50",
+     "50 to 200",
+     "200 to 1000",
+     "Over 1000"
+    ],
+    "required": true
+   },
+   {
+    "key": "banks",
+    "label": "Number of bank accounts",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "period",
+    "label": "Period to be covered (for example Apr 2026 to Mar 2027)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "gst",
+    "label": "Is the business GST registered?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Previous year books",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Bank statements",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Ledger export",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Ledgers set up or updated",
+   "Bank and party reconciliation",
+   "Review for errors and gaps",
+   "Reports prepared",
+   "Reports shared with client"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Client and period",
+    "fields": [
+     {
+      "label": "Business name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN",
+      "src": "firm.pan"
+     },
+     {
+      "label": "GSTIN",
+      "src": "firm.gstin"
+     },
+     {
+      "label": "Period covered",
+      "src": "ans.period"
+     }
+    ]
+   },
+   {
+    "section": "Books set-up",
+    "fields": [
+     {
+      "label": "Accounting software",
+      "src": "ans.software"
+     },
+     {
+      "label": "Transactions per month",
+      "src": "ans.volume"
+     },
+     {
+      "label": "Bank accounts",
+      "src": "ans.banks"
+     },
+     {
+      "label": "Bank statements",
+      "src": "doc:bank|statement"
+     },
+     {
+      "label": "Ledgers and vouchers",
+      "src": "doc:ledger|voucher|invoice|register"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-03",
+  "category": "Accounting & bookkeeping",
+  "name": "Payroll processing",
+  "base_fee": 2500,
+  "sla_days": 5,
+  "checklist": [
+   "Employee master list",
+   "Attendance sheet",
+   "Salary structure"
+  ],
+  "description": "Payroll processing. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "software",
+    "label": "Accounting software in use",
+    "type": "select",
+    "options": [
+     "Tally",
+     "Zoho Books",
+     "QuickBooks",
+     "Excel or manual",
+     "None yet"
+    ],
+    "required": true
+   },
+   {
+    "key": "volume",
+    "label": "Transactions per month",
+    "type": "select",
+    "options": [
+     "Under 50",
+     "50 to 200",
+     "200 to 1000",
+     "Over 1000"
+    ],
+    "required": true
+   },
+   {
+    "key": "banks",
+    "label": "Number of bank accounts",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "period",
+    "label": "Period to be covered (for example Apr 2026 to Mar 2027)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "gst",
+    "label": "Is the business GST registered?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Employee master list",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Attendance sheet",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Salary structure",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Ledgers set up or updated",
+   "Bank and party reconciliation",
+   "Review for errors and gaps",
+   "Reports prepared",
+   "Reports shared with client"
+  ],
+  "renewable": "monthly",
+  "portal": [
+   {
+    "section": "Client and period",
+    "fields": [
+     {
+      "label": "Business name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN",
+      "src": "firm.pan"
+     },
+     {
+      "label": "GSTIN",
+      "src": "firm.gstin"
+     },
+     {
+      "label": "Period covered",
+      "src": "ans.period"
+     }
+    ]
+   },
+   {
+    "section": "Books set-up",
+    "fields": [
+     {
+      "label": "Accounting software",
+      "src": "ans.software"
+     },
+     {
+      "label": "Transactions per month",
+      "src": "ans.volume"
+     },
+     {
+      "label": "Bank accounts",
+      "src": "ans.banks"
+     },
+     {
+      "label": "Bank statements",
+      "src": "doc:bank|statement"
+     },
+     {
+      "label": "Ledgers and vouchers",
+      "src": "doc:ledger|voucher|invoice|register"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-04",
+  "category": "Accounting & bookkeeping",
+  "name": "Financial statements preparation",
+  "base_fee": 6000,
+  "sla_days": 10,
+  "checklist": [
+   "Trial balance",
+   "Fixed asset register",
+   "Loan statements"
+  ],
+  "description": "Financial statements preparation. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "software",
+    "label": "Accounting software in use",
+    "type": "select",
+    "options": [
+     "Tally",
+     "Zoho Books",
+     "QuickBooks",
+     "Excel or manual",
+     "None yet"
+    ],
+    "required": true
+   },
+   {
+    "key": "volume",
+    "label": "Transactions per month",
+    "type": "select",
+    "options": [
+     "Under 50",
+     "50 to 200",
+     "200 to 1000",
+     "Over 1000"
+    ],
+    "required": true
+   },
+   {
+    "key": "banks",
+    "label": "Number of bank accounts",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "period",
+    "label": "Period to be covered (for example Apr 2026 to Mar 2027)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "gst",
+    "label": "Is the business GST registered?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Trial balance",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Fixed asset register",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Loan statements",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Ledgers set up or updated",
+   "Bank and party reconciliation",
+   "Review for errors and gaps",
+   "Reports prepared",
+   "Reports shared with client"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Client and period",
+    "fields": [
+     {
+      "label": "Business name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN",
+      "src": "firm.pan"
+     },
+     {
+      "label": "GSTIN",
+      "src": "firm.gstin"
+     },
+     {
+      "label": "Period covered",
+      "src": "ans.period"
+     }
+    ]
+   },
+   {
+    "section": "Books set-up",
+    "fields": [
+     {
+      "label": "Accounting software",
+      "src": "ans.software"
+     },
+     {
+      "label": "Transactions per month",
+      "src": "ans.volume"
+     },
+     {
+      "label": "Bank accounts",
+      "src": "ans.banks"
+     },
+     {
+      "label": "Bank statements",
+      "src": "doc:bank|statement"
+     },
+     {
+      "label": "Ledgers and vouchers",
+      "src": "doc:ledger|voucher|invoice|register"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-05",
+  "category": "Accounting & bookkeeping",
+  "name": "MIS and management reports",
+  "base_fee": 4000,
+  "sla_days": 7,
+  "checklist": [
+   "Ledger export",
+   "Budget file",
+   "Report format needed"
+  ],
+  "description": "MIS and management reports. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "software",
+    "label": "Accounting software in use",
+    "type": "select",
+    "options": [
+     "Tally",
+     "Zoho Books",
+     "QuickBooks",
+     "Excel or manual",
+     "None yet"
+    ],
+    "required": true
+   },
+   {
+    "key": "volume",
+    "label": "Transactions per month",
+    "type": "select",
+    "options": [
+     "Under 50",
+     "50 to 200",
+     "200 to 1000",
+     "Over 1000"
+    ],
+    "required": true
+   },
+   {
+    "key": "banks",
+    "label": "Number of bank accounts",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "period",
+    "label": "Period to be covered (for example Apr 2026 to Mar 2027)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "gst",
+    "label": "Is the business GST registered?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Ledger export",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Budget file",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Report format needed",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Ledgers set up or updated",
+   "Bank and party reconciliation",
+   "Review for errors and gaps",
+   "Reports prepared",
+   "Reports shared with client"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Client and period",
+    "fields": [
+     {
+      "label": "Business name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN",
+      "src": "firm.pan"
+     },
+     {
+      "label": "GSTIN",
+      "src": "firm.gstin"
+     },
+     {
+      "label": "Period covered",
+      "src": "ans.period"
+     }
+    ]
+   },
+   {
+    "section": "Books set-up",
+    "fields": [
+     {
+      "label": "Accounting software",
+      "src": "ans.software"
+     },
+     {
+      "label": "Transactions per month",
+      "src": "ans.volume"
+     },
+     {
+      "label": "Bank accounts",
+      "src": "ans.banks"
+     },
+     {
+      "label": "Bank statements",
+      "src": "doc:bank|statement"
+     },
+     {
+      "label": "Ledgers and vouchers",
+      "src": "doc:ledger|voucher|invoice|register"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-06",
+  "category": "GST registration & returns",
+  "name": "GST registration",
+  "base_fee": 1500,
+  "sla_days": 5,
+  "checklist": [
+   "PAN of business",
+   "Address proof",
+   "Bank proof",
+   "Owner photo and ID",
+   "Rent agreement or ownership proof"
+  ],
+  "description": "GST registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "gstin",
+    "label": "GSTIN (leave blank for a new registration)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "activity",
+    "label": "Nature of business",
+    "type": "select",
+    "options": [
+     "Trading",
+     "Manufacturing",
+     "Services",
+     "Restaurant or food",
+     "E-commerce",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "turnover",
+    "label": "Expected or last year turnover (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "premises",
+    "label": "Principal place of business",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Shared or co-working",
+     "Family property"
+    ],
+    "required": true
+   },
+   {
+    "key": "signatory",
+    "label": "Authorised signatory name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "products",
+    "label": "Main goods or services, with HSN or SAC if known",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "PAN of business",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Address proof",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Bank proof",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc3",
+    "label": "Owner photo and ID",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc4",
+    "label": "Rent agreement or ownership proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Application drafted on the GST portal",
+   "Application submitted and ARN generated",
+   "Officer queries handled (if any)",
+   "GSTIN allotted",
+   "Registration certificate shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Business details",
+    "fields": [
+     {
+      "label": "Legal name of business",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Trade name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN of business",
+      "src": "firm.pan"
+     },
+     {
+      "label": "Constitution of business",
+      "src": "firm.company_type"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "Nature of business",
+      "src": "ans.activity"
+     },
+     {
+      "label": "Expected turnover (₹)",
+      "src": "ans.turnover"
+     }
+    ]
+   },
+   {
+    "section": "Promoter and signatory",
+    "fields": [
+     {
+      "label": "Promoter name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "Authorised signatory",
+      "src": "ans.signatory"
+     },
+     {
+      "label": "Photograph and ID",
+      "src": "doc:photo|id|aadhaar|pan"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Principal place of business",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Nature of possession",
+      "src": "ans.premises"
+     },
+     {
+      "label": "Address proof",
+      "src": "doc:address|rent|electric|bill"
+     }
+    ]
+   },
+   {
+    "section": "Bank account",
+    "fields": [
+     {
+      "label": "Bank proof",
+      "src": "doc:bank|cheque|passbook"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-07",
+  "category": "GST registration & returns",
+  "name": "GSTR-1 and GSTR-3B monthly filing",
+  "base_fee": 1200,
+  "sla_days": 3,
+  "checklist": [
+   "Sales register",
+   "Purchase register",
+   "Previous return"
+  ],
+  "description": "GSTR-1 and GSTR-3B monthly filing. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "gstin",
+    "label": "GSTIN (leave blank for a new registration)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "activity",
+    "label": "Nature of business",
+    "type": "select",
+    "options": [
+     "Trading",
+     "Manufacturing",
+     "Services",
+     "Restaurant or food",
+     "E-commerce",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "turnover",
+    "label": "Expected or last year turnover (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "premises",
+    "label": "Principal place of business",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Shared or co-working",
+     "Family property"
+    ],
+    "required": true
+   },
+   {
+    "key": "signatory",
+    "label": "Authorised signatory name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "products",
+    "label": "Main goods or services, with HSN or SAC if known",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Sales register",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Purchase register",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Previous return",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Data filed or prepared on the GST portal",
+   "Acknowledgement or ARN received",
+   "Queries handled (if any)",
+   "Final certificate or return copy shared"
+  ],
+  "renewable": "monthly",
+  "portal": [
+   {
+    "section": "Business details",
+    "fields": [
+     {
+      "label": "Legal name of business",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Trade name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN of business",
+      "src": "firm.pan"
+     },
+     {
+      "label": "Constitution of business",
+      "src": "firm.company_type"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "Nature of business",
+      "src": "ans.activity"
+     },
+     {
+      "label": "Expected turnover (₹)",
+      "src": "ans.turnover"
+     }
+    ]
+   },
+   {
+    "section": "Promoter and signatory",
+    "fields": [
+     {
+      "label": "Promoter name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "Authorised signatory",
+      "src": "ans.signatory"
+     },
+     {
+      "label": "Photograph and ID",
+      "src": "doc:photo|id|aadhaar|pan"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Principal place of business",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Nature of possession",
+      "src": "ans.premises"
+     },
+     {
+      "label": "Address proof",
+      "src": "doc:address|rent|electric|bill"
+     }
+    ]
+   },
+   {
+    "section": "Bank account",
+    "fields": [
+     {
+      "label": "Bank proof",
+      "src": "doc:bank|cheque|passbook"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-08",
+  "category": "GST registration & returns",
+  "name": "GST annual return (GSTR-9)",
+  "base_fee": 4000,
+  "sla_days": 10,
+  "checklist": [
+   "All monthly returns",
+   "Books of accounts",
+   "Reconciliation file"
+  ],
+  "description": "GST annual return (GSTR-9). Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "gstin",
+    "label": "GSTIN (leave blank for a new registration)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "activity",
+    "label": "Nature of business",
+    "type": "select",
+    "options": [
+     "Trading",
+     "Manufacturing",
+     "Services",
+     "Restaurant or food",
+     "E-commerce",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "turnover",
+    "label": "Expected or last year turnover (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "premises",
+    "label": "Principal place of business",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Shared or co-working",
+     "Family property"
+    ],
+    "required": true
+   },
+   {
+    "key": "signatory",
+    "label": "Authorised signatory name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "products",
+    "label": "Main goods or services, with HSN or SAC if known",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "All monthly returns",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Books of accounts",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Reconciliation file",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Data filed or prepared on the GST portal",
+   "Acknowledgement or ARN received",
+   "Queries handled (if any)",
+   "Final certificate or return copy shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Business details",
+    "fields": [
+     {
+      "label": "Legal name of business",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Trade name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN of business",
+      "src": "firm.pan"
+     },
+     {
+      "label": "Constitution of business",
+      "src": "firm.company_type"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "Nature of business",
+      "src": "ans.activity"
+     },
+     {
+      "label": "Expected turnover (₹)",
+      "src": "ans.turnover"
+     }
+    ]
+   },
+   {
+    "section": "Promoter and signatory",
+    "fields": [
+     {
+      "label": "Promoter name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "Authorised signatory",
+      "src": "ans.signatory"
+     },
+     {
+      "label": "Photograph and ID",
+      "src": "doc:photo|id|aadhaar|pan"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Principal place of business",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Nature of possession",
+      "src": "ans.premises"
+     },
+     {
+      "label": "Address proof",
+      "src": "doc:address|rent|electric|bill"
+     }
+    ]
+   },
+   {
+    "section": "Bank account",
+    "fields": [
+     {
+      "label": "Bank proof",
+      "src": "doc:bank|cheque|passbook"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-09",
+  "category": "GST registration & returns",
+  "name": "GST notice reply",
+  "base_fee": 3500,
+  "sla_days": 7,
+  "checklist": [
+   "Notice copy",
+   "Related returns",
+   "Supporting invoices"
+  ],
+  "description": "GST notice reply. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "gstin",
+    "label": "GSTIN (leave blank for a new registration)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "activity",
+    "label": "Nature of business",
+    "type": "select",
+    "options": [
+     "Trading",
+     "Manufacturing",
+     "Services",
+     "Restaurant or food",
+     "E-commerce",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "turnover",
+    "label": "Expected or last year turnover (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "premises",
+    "label": "Principal place of business",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Shared or co-working",
+     "Family property"
+    ],
+    "required": true
+   },
+   {
+    "key": "signatory",
+    "label": "Authorised signatory name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "products",
+    "label": "Main goods or services, with HSN or SAC if known",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Notice copy",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Related returns",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Supporting invoices",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Data filed or prepared on the GST portal",
+   "Acknowledgement or ARN received",
+   "Queries handled (if any)",
+   "Final certificate or return copy shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Business details",
+    "fields": [
+     {
+      "label": "Legal name of business",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Trade name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN of business",
+      "src": "firm.pan"
+     },
+     {
+      "label": "Constitution of business",
+      "src": "firm.company_type"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "Nature of business",
+      "src": "ans.activity"
+     },
+     {
+      "label": "Expected turnover (₹)",
+      "src": "ans.turnover"
+     }
+    ]
+   },
+   {
+    "section": "Promoter and signatory",
+    "fields": [
+     {
+      "label": "Promoter name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "Authorised signatory",
+      "src": "ans.signatory"
+     },
+     {
+      "label": "Photograph and ID",
+      "src": "doc:photo|id|aadhaar|pan"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Principal place of business",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Nature of possession",
+      "src": "ans.premises"
+     },
+     {
+      "label": "Address proof",
+      "src": "doc:address|rent|electric|bill"
+     }
+    ]
+   },
+   {
+    "section": "Bank account",
+    "fields": [
+     {
+      "label": "Bank proof",
+      "src": "doc:bank|cheque|passbook"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-10",
+  "category": "GST registration & returns",
+  "name": "GST amendment or cancellation",
+  "base_fee": 1500,
+  "sla_days": 5,
+  "checklist": [
+   "GSTIN login details",
+   "Reason for change",
+   "Supporting proof"
+  ],
+  "description": "GST amendment or cancellation. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "gstin",
+    "label": "GSTIN (leave blank for a new registration)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "activity",
+    "label": "Nature of business",
+    "type": "select",
+    "options": [
+     "Trading",
+     "Manufacturing",
+     "Services",
+     "Restaurant or food",
+     "E-commerce",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "turnover",
+    "label": "Expected or last year turnover (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "premises",
+    "label": "Principal place of business",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Shared or co-working",
+     "Family property"
+    ],
+    "required": true
+   },
+   {
+    "key": "signatory",
+    "label": "Authorised signatory name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "products",
+    "label": "Main goods or services, with HSN or SAC if known",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "GSTIN login details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Reason for change",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Supporting proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Data filed or prepared on the GST portal",
+   "Acknowledgement or ARN received",
+   "Queries handled (if any)",
+   "Final certificate or return copy shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Business details",
+    "fields": [
+     {
+      "label": "Legal name of business",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Trade name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN of business",
+      "src": "firm.pan"
+     },
+     {
+      "label": "Constitution of business",
+      "src": "firm.company_type"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "Nature of business",
+      "src": "ans.activity"
+     },
+     {
+      "label": "Expected turnover (₹)",
+      "src": "ans.turnover"
+     }
+    ]
+   },
+   {
+    "section": "Promoter and signatory",
+    "fields": [
+     {
+      "label": "Promoter name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "Authorised signatory",
+      "src": "ans.signatory"
+     },
+     {
+      "label": "Photograph and ID",
+      "src": "doc:photo|id|aadhaar|pan"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Principal place of business",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Nature of possession",
+      "src": "ans.premises"
+     },
+     {
+      "label": "Address proof",
+      "src": "doc:address|rent|electric|bill"
+     }
+    ]
+   },
+   {
+    "section": "Bank account",
+    "fields": [
+     {
+      "label": "Bank proof",
+      "src": "doc:bank|cheque|passbook"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-11",
+  "category": "GST registration & returns",
+  "name": "E-invoicing and e-way bill setup",
+  "base_fee": 2000,
+  "sla_days": 4,
+  "checklist": [
+   "GSTIN",
+   "Turnover details",
+   "Billing software name"
+  ],
+  "description": "E-invoicing and e-way bill setup. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "gstin",
+    "label": "GSTIN (leave blank for a new registration)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "activity",
+    "label": "Nature of business",
+    "type": "select",
+    "options": [
+     "Trading",
+     "Manufacturing",
+     "Services",
+     "Restaurant or food",
+     "E-commerce",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "turnover",
+    "label": "Expected or last year turnover (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "premises",
+    "label": "Principal place of business",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Shared or co-working",
+     "Family property"
+    ],
+    "required": true
+   },
+   {
+    "key": "signatory",
+    "label": "Authorised signatory name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "products",
+    "label": "Main goods or services, with HSN or SAC if known",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "GSTIN",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Turnover details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Billing software name",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Data filed or prepared on the GST portal",
+   "Acknowledgement or ARN received",
+   "Queries handled (if any)",
+   "Final certificate or return copy shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Business details",
+    "fields": [
+     {
+      "label": "Legal name of business",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Trade name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "PAN of business",
+      "src": "firm.pan"
+     },
+     {
+      "label": "Constitution of business",
+      "src": "firm.company_type"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "Nature of business",
+      "src": "ans.activity"
+     },
+     {
+      "label": "Expected turnover (₹)",
+      "src": "ans.turnover"
+     }
+    ]
+   },
+   {
+    "section": "Promoter and signatory",
+    "fields": [
+     {
+      "label": "Promoter name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "Authorised signatory",
+      "src": "ans.signatory"
+     },
+     {
+      "label": "Photograph and ID",
+      "src": "doc:photo|id|aadhaar|pan"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Principal place of business",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Nature of possession",
+      "src": "ans.premises"
+     },
+     {
+      "label": "Address proof",
+      "src": "doc:address|rent|electric|bill"
+     }
+    ]
+   },
+   {
+    "section": "Bank account",
+    "fields": [
+     {
+      "label": "Bank proof",
+      "src": "doc:bank|cheque|passbook"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-12",
+  "category": "Income tax & TDS",
+  "name": "Individual ITR filing",
+  "base_fee": 999,
+  "sla_days": 3,
+  "checklist": [
+   "Form 16 or income proof",
+   "Bank interest certificates",
+   "Investment proofs"
+  ],
+  "description": "Individual ITR filing. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "pan",
+    "label": "PAN of the taxpayer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "ay",
+    "label": "Assessment year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "income",
+    "label": "Main income source",
+    "type": "select",
+    "options": [
+     "Salary",
+     "Business or profession",
+     "Capital gains",
+     "House property",
+     "Interest and others"
+    ],
+    "required": true
+   },
+   {
+    "key": "income_amt",
+    "label": "Approximate total income (₹)",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "regime",
+    "label": "Preferred tax regime",
+    "type": "select",
+    "options": [
+     "Old",
+     "New",
+     "Not sure"
+    ],
+    "required": false
+   },
+   {
+    "key": "has_cg",
+    "label": "Any capital gains this year?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Form 16 or income proof",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Bank interest certificates",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Investment proofs",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Income and deductions computed",
+   "Return drafted and shared for confirmation",
+   "Return filed",
+   "E-verification done",
+   "Acknowledgement shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Taxpayer details",
+    "fields": [
+     {
+      "label": "Name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "PAN",
+      "src": "ans.pan"
+     },
+     {
+      "label": "Assessment year",
+      "src": "ans.ay"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and PIN",
+      "src": "firm.city"
+     }
+    ]
+   },
+   {
+    "section": "Income and filing",
+    "fields": [
+     {
+      "label": "Main income source",
+      "src": "ans.income"
+     },
+     {
+      "label": "Approximate income (₹)",
+      "src": "ans.income_amt"
+     },
+     {
+      "label": "Tax regime",
+      "src": "ans.regime"
+     },
+     {
+      "label": "Income proof (Form 16, statements)",
+      "src": "doc:form|statement|profit|balance|26as"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-13",
+  "category": "Income tax & TDS",
+  "name": "Business and professional ITR",
+  "base_fee": 3500,
+  "sla_days": 5,
+  "checklist": [
+   "Profit and loss statement",
+   "Balance sheet",
+   "Bank statements"
+  ],
+  "description": "Business and professional ITR. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "pan",
+    "label": "PAN of the taxpayer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "ay",
+    "label": "Assessment year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "income",
+    "label": "Main income source",
+    "type": "select",
+    "options": [
+     "Salary",
+     "Business or profession",
+     "Capital gains",
+     "House property",
+     "Interest and others"
+    ],
+    "required": true
+   },
+   {
+    "key": "income_amt",
+    "label": "Approximate total income (₹)",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "regime",
+    "label": "Preferred tax regime",
+    "type": "select",
+    "options": [
+     "Old",
+     "New",
+     "Not sure"
+    ],
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Profit and loss statement",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Balance sheet",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Bank statements",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Income and deductions computed",
+   "Return drafted and shared for confirmation",
+   "Return filed on the income tax portal",
+   "E-verification done",
+   "Acknowledgement shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Taxpayer details",
+    "fields": [
+     {
+      "label": "Name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "PAN",
+      "src": "ans.pan"
+     },
+     {
+      "label": "Assessment year",
+      "src": "ans.ay"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and PIN",
+      "src": "firm.city"
+     }
+    ]
+   },
+   {
+    "section": "Income and filing",
+    "fields": [
+     {
+      "label": "Main income source",
+      "src": "ans.income"
+     },
+     {
+      "label": "Approximate income (₹)",
+      "src": "ans.income_amt"
+     },
+     {
+      "label": "Tax regime",
+      "src": "ans.regime"
+     },
+     {
+      "label": "Income proof (Form 16, statements)",
+      "src": "doc:form|statement|profit|balance|26as"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-14",
+  "category": "Income tax & TDS",
+  "name": "Company ITR filing",
+  "base_fee": 7000,
+  "sla_days": 7,
+  "checklist": [
+   "Audited financials",
+   "Form 26AS",
+   "Tax computation inputs"
+  ],
+  "description": "Company ITR filing. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "pan",
+    "label": "PAN of the taxpayer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "ay",
+    "label": "Assessment year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "income",
+    "label": "Main income source",
+    "type": "select",
+    "options": [
+     "Salary",
+     "Business or profession",
+     "Capital gains",
+     "House property",
+     "Interest and others"
+    ],
+    "required": true
+   },
+   {
+    "key": "income_amt",
+    "label": "Approximate total income (₹)",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "regime",
+    "label": "Preferred tax regime",
+    "type": "select",
+    "options": [
+     "Old",
+     "New",
+     "Not sure"
+    ],
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Audited financials",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Form 26AS",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Tax computation inputs",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Income and deductions computed",
+   "Return drafted and shared for confirmation",
+   "Return filed on the income tax portal",
+   "E-verification done",
+   "Acknowledgement shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Taxpayer details",
+    "fields": [
+     {
+      "label": "Name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "PAN",
+      "src": "ans.pan"
+     },
+     {
+      "label": "Assessment year",
+      "src": "ans.ay"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and PIN",
+      "src": "firm.city"
+     }
+    ]
+   },
+   {
+    "section": "Income and filing",
+    "fields": [
+     {
+      "label": "Main income source",
+      "src": "ans.income"
+     },
+     {
+      "label": "Approximate income (₹)",
+      "src": "ans.income_amt"
+     },
+     {
+      "label": "Tax regime",
+      "src": "ans.regime"
+     },
+     {
+      "label": "Income proof (Form 16, statements)",
+      "src": "doc:form|statement|profit|balance|26as"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-15",
+  "category": "Income tax & TDS",
+  "name": "TDS return filing",
+  "base_fee": 1800,
+  "sla_days": 5,
+  "checklist": [
+   "Deduction register",
+   "Challan details",
+   "Deductee PAN list"
+  ],
+  "description": "TDS return filing. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "pan",
+    "label": "PAN of the taxpayer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "ay",
+    "label": "Assessment year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "income",
+    "label": "Main income source",
+    "type": "select",
+    "options": [
+     "Salary",
+     "Business or profession",
+     "Capital gains",
+     "House property",
+     "Interest and others"
+    ],
+    "required": true
+   },
+   {
+    "key": "income_amt",
+    "label": "Approximate total income (₹)",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "regime",
+    "label": "Preferred tax regime",
+    "type": "select",
+    "options": [
+     "Old",
+     "New",
+     "Not sure"
+    ],
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Deduction register",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Challan details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Deductee PAN list",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Income and deductions computed",
+   "Return drafted and shared for confirmation",
+   "Return filed on the income tax portal",
+   "E-verification done",
+   "Acknowledgement shared"
+  ],
+  "renewable": "quarterly",
+  "portal": [
+   {
+    "section": "Taxpayer details",
+    "fields": [
+     {
+      "label": "Name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "PAN",
+      "src": "ans.pan"
+     },
+     {
+      "label": "Assessment year",
+      "src": "ans.ay"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and PIN",
+      "src": "firm.city"
+     }
+    ]
+   },
+   {
+    "section": "Income and filing",
+    "fields": [
+     {
+      "label": "Main income source",
+      "src": "ans.income"
+     },
+     {
+      "label": "Approximate income (₹)",
+      "src": "ans.income_amt"
+     },
+     {
+      "label": "Tax regime",
+      "src": "ans.regime"
+     },
+     {
+      "label": "Income proof (Form 16, statements)",
+      "src": "doc:form|statement|profit|balance|26as"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-16",
+  "category": "Income tax & TDS",
+  "name": "Income tax notice reply",
+  "base_fee": 3000,
+  "sla_days": 7,
+  "checklist": [
+   "Notice copy",
+   "ITR acknowledgement",
+   "Supporting documents"
+  ],
+  "description": "Income tax notice reply. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "pan",
+    "label": "PAN of the taxpayer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "ay",
+    "label": "Assessment year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "income",
+    "label": "Main income source",
+    "type": "select",
+    "options": [
+     "Salary",
+     "Business or profession",
+     "Capital gains",
+     "House property",
+     "Interest and others"
+    ],
+    "required": true
+   },
+   {
+    "key": "income_amt",
+    "label": "Approximate total income (₹)",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "regime",
+    "label": "Preferred tax regime",
+    "type": "select",
+    "options": [
+     "Old",
+     "New",
+     "Not sure"
+    ],
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Notice copy",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "ITR acknowledgement",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Supporting documents",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Income and deductions computed",
+   "Return drafted and shared for confirmation",
+   "Return filed on the income tax portal",
+   "E-verification done",
+   "Acknowledgement shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Taxpayer details",
+    "fields": [
+     {
+      "label": "Name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "PAN",
+      "src": "ans.pan"
+     },
+     {
+      "label": "Assessment year",
+      "src": "ans.ay"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and PIN",
+      "src": "firm.city"
+     }
+    ]
+   },
+   {
+    "section": "Income and filing",
+    "fields": [
+     {
+      "label": "Main income source",
+      "src": "ans.income"
+     },
+     {
+      "label": "Approximate income (₹)",
+      "src": "ans.income_amt"
+     },
+     {
+      "label": "Tax regime",
+      "src": "ans.regime"
+     },
+     {
+      "label": "Income proof (Form 16, statements)",
+      "src": "doc:form|statement|profit|balance|26as"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-17",
+  "category": "Income tax & TDS",
+  "name": "Tax planning consultation",
+  "base_fee": 2500,
+  "sla_days": 3,
+  "checklist": [
+   "Income details",
+   "Investments",
+   "Loan details"
+  ],
+  "description": "Tax planning consultation. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "pan",
+    "label": "PAN of the taxpayer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "ay",
+    "label": "Assessment year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "income",
+    "label": "Main income source",
+    "type": "select",
+    "options": [
+     "Salary",
+     "Business or profession",
+     "Capital gains",
+     "House property",
+     "Interest and others"
+    ],
+    "required": true
+   },
+   {
+    "key": "income_amt",
+    "label": "Approximate total income (₹)",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "regime",
+    "label": "Preferred tax regime",
+    "type": "select",
+    "options": [
+     "Old",
+     "New",
+     "Not sure"
+    ],
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Income details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Investments",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Loan details",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Income and deductions computed",
+   "Return drafted and shared for confirmation",
+   "Return filed on the income tax portal",
+   "E-verification done",
+   "Acknowledgement shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Taxpayer details",
+    "fields": [
+     {
+      "label": "Name",
+      "src": "firm.founder_name"
+     },
+     {
+      "label": "PAN",
+      "src": "ans.pan"
+     },
+     {
+      "label": "Assessment year",
+      "src": "ans.ay"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and PIN",
+      "src": "firm.city"
+     }
+    ]
+   },
+   {
+    "section": "Income and filing",
+    "fields": [
+     {
+      "label": "Main income source",
+      "src": "ans.income"
+     },
+     {
+      "label": "Approximate income (₹)",
+      "src": "ans.income_amt"
+     },
+     {
+      "label": "Tax regime",
+      "src": "ans.regime"
+     },
+     {
+      "label": "Income proof (Form 16, statements)",
+      "src": "doc:form|statement|profit|balance|26as"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-18",
+  "category": "Company & LLP registration",
+  "name": "Private limited company registration",
+  "base_fee": 9000,
+  "sla_days": 10,
+  "checklist": [
+   "Director PAN",
+   "Director Aadhaar",
+   "Director photographs",
+   "Address proof of directors",
+   "Registered office proof",
+   "Electricity bill of office"
+  ],
+  "description": "Private limited company registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "names",
+    "label": "Two or three proposed names, in order of preference",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "objects",
+    "label": "Main business objects",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "capital",
+    "label": "Proposed capital (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "Number of directors or partners",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "office",
+    "label": "Registered office",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Family property",
+     "Co-working"
+    ],
+    "required": true
+   },
+   {
+    "key": "directors",
+    "label": "Director names (at least two)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Director PAN",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Director Aadhaar",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Director photographs",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc3",
+    "label": "Address proof of directors",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc4",
+    "label": "Registered office proof",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc5",
+    "label": "Electricity bill of office",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Digital signatures (DSC) obtained for directors",
+   "Name approval applied for",
+   "Incorporation form (SPICe+) filed",
+   "MoA and AoA prepared and signed",
+   "Certificate of Incorporation received",
+   "PAN and TAN allotted",
+   "Bank account opening guidance given",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company name and objects",
+    "fields": [
+     {
+      "label": "Proposed names",
+      "src": "ans.names"
+     },
+     {
+      "label": "Main objects",
+      "src": "ans.objects"
+     },
+     {
+      "label": "Company type",
+      "src": "firm.company_type"
+     }
+    ]
+   },
+   {
+    "section": "Capital and people",
+    "fields": [
+     {
+      "label": "Proposed capital (₹)",
+      "src": "ans.capital"
+     },
+     {
+      "label": "Number of directors or partners",
+      "src": "ans.people"
+     },
+     {
+      "label": "Director or partner KYC",
+      "src": "doc:pan|aadhaar|kyc|photo"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Registered office",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Office ownership",
+      "src": "ans.office"
+     },
+     {
+      "label": "Office proof",
+      "src": "doc:address|rent|office|electric|bill"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-19",
+  "category": "Company & LLP registration",
+  "name": "LLP registration",
+  "base_fee": 7000,
+  "sla_days": 8,
+  "checklist": [
+   "Partner PAN",
+   "Partner Aadhaar",
+   "Partner photographs",
+   "Address proof of partners",
+   "Registered office proof"
+  ],
+  "description": "LLP registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "names",
+    "label": "Two or three proposed names, in order of preference",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "objects",
+    "label": "Main business objects",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "capital",
+    "label": "Proposed capital (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "Number of directors or partners",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "office",
+    "label": "Registered office",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Family property",
+     "Co-working"
+    ],
+    "required": true
+   },
+   {
+    "key": "partners",
+    "label": "Designated partner names (at least two)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Partner PAN",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Partner Aadhaar",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Partner photographs",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc3",
+    "label": "Address proof of partners",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc4",
+    "label": "Registered office proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Digital signatures (DSC) obtained for partners",
+   "LLP name approval applied for",
+   "Incorporation form (FiLLiP) filed",
+   "Certificate of Incorporation received",
+   "LLP agreement prepared, signed and filed",
+   "PAN and TAN allotted",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company name and objects",
+    "fields": [
+     {
+      "label": "Proposed names",
+      "src": "ans.names"
+     },
+     {
+      "label": "Main objects",
+      "src": "ans.objects"
+     },
+     {
+      "label": "Company type",
+      "src": "firm.company_type"
+     }
+    ]
+   },
+   {
+    "section": "Capital and people",
+    "fields": [
+     {
+      "label": "Proposed capital (₹)",
+      "src": "ans.capital"
+     },
+     {
+      "label": "Number of directors or partners",
+      "src": "ans.people"
+     },
+     {
+      "label": "Director or partner KYC",
+      "src": "doc:pan|aadhaar|kyc|photo"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Registered office",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Office ownership",
+      "src": "ans.office"
+     },
+     {
+      "label": "Office proof",
+      "src": "doc:address|rent|office|electric|bill"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-20",
+  "category": "Company & LLP registration",
+  "name": "One person company registration",
+  "base_fee": 7500,
+  "sla_days": 8,
+  "checklist": [
+   "Director PAN and Aadhaar",
+   "Nominee PAN and Aadhaar",
+   "Address proof",
+   "Registered office proof"
+  ],
+  "description": "One person company registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "names",
+    "label": "Two or three proposed names, in order of preference",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "objects",
+    "label": "Main business objects",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "capital",
+    "label": "Proposed capital (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "Number of directors or partners",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "office",
+    "label": "Registered office",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Family property",
+     "Co-working"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Director PAN and Aadhaar",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Nominee PAN and Aadhaar",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Address proof",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "doc3",
+    "label": "Registered office proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Digital signatures (DSC) obtained",
+   "Name approval applied for",
+   "Incorporation form (SPICe+) filed",
+   "Nominee consent filed",
+   "Certificate of Incorporation received",
+   "PAN and TAN allotted",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company name and objects",
+    "fields": [
+     {
+      "label": "Proposed names",
+      "src": "ans.names"
+     },
+     {
+      "label": "Main objects",
+      "src": "ans.objects"
+     },
+     {
+      "label": "Company type",
+      "src": "firm.company_type"
+     }
+    ]
+   },
+   {
+    "section": "Capital and people",
+    "fields": [
+     {
+      "label": "Proposed capital (₹)",
+      "src": "ans.capital"
+     },
+     {
+      "label": "Number of directors or partners",
+      "src": "ans.people"
+     },
+     {
+      "label": "Director or partner KYC",
+      "src": "doc:pan|aadhaar|kyc|photo"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Registered office",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Office ownership",
+      "src": "ans.office"
+     },
+     {
+      "label": "Office proof",
+      "src": "doc:address|rent|office|electric|bill"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-21",
+  "category": "Company & LLP registration",
+  "name": "Partnership firm registration",
+  "base_fee": 4500,
+  "sla_days": 5,
+  "checklist": [
+   "Partner KYC",
+   "Partnership deed draft",
+   "Address proof"
+  ],
+  "description": "Partnership firm registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "names",
+    "label": "Two or three proposed names, in order of preference",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "objects",
+    "label": "Main business objects",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "capital",
+    "label": "Proposed capital (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "Number of directors or partners",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "office",
+    "label": "Registered office",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Family property",
+     "Co-working"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Partner KYC",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Partnership deed draft",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Address proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Name approval applied for",
+   "Incorporation form filed on the MCA portal",
+   "Registration certificate received",
+   "PAN and TAN allotted",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company name and objects",
+    "fields": [
+     {
+      "label": "Proposed names",
+      "src": "ans.names"
+     },
+     {
+      "label": "Main objects",
+      "src": "ans.objects"
+     },
+     {
+      "label": "Company type",
+      "src": "firm.company_type"
+     }
+    ]
+   },
+   {
+    "section": "Capital and people",
+    "fields": [
+     {
+      "label": "Proposed capital (₹)",
+      "src": "ans.capital"
+     },
+     {
+      "label": "Number of directors or partners",
+      "src": "ans.people"
+     },
+     {
+      "label": "Director or partner KYC",
+      "src": "doc:pan|aadhaar|kyc|photo"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Registered office",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Office ownership",
+      "src": "ans.office"
+     },
+     {
+      "label": "Office proof",
+      "src": "doc:address|rent|office|electric|bill"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-22",
+  "category": "Company & LLP registration",
+  "name": "Proprietorship, MSME and Shop Act",
+  "base_fee": 2500,
+  "sla_days": 4,
+  "checklist": [
+   "Owner PAN and Aadhaar",
+   "Business address proof",
+   "Bank details"
+  ],
+  "description": "Proprietorship, MSME and Shop Act. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "names",
+    "label": "Two or three proposed names, in order of preference",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "objects",
+    "label": "Main business objects",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "capital",
+    "label": "Proposed capital (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "Number of directors or partners",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "office",
+    "label": "Registered office",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Family property",
+     "Co-working"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Owner PAN and Aadhaar",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Business address proof",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Bank details",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Udyam (MSME) application filed",
+   "Shop Act application filed",
+   "Certificates received",
+   "Final documents shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Company name and objects",
+    "fields": [
+     {
+      "label": "Proposed names",
+      "src": "ans.names"
+     },
+     {
+      "label": "Main objects",
+      "src": "ans.objects"
+     },
+     {
+      "label": "Company type",
+      "src": "firm.company_type"
+     }
+    ]
+   },
+   {
+    "section": "Capital and people",
+    "fields": [
+     {
+      "label": "Proposed capital (₹)",
+      "src": "ans.capital"
+     },
+     {
+      "label": "Number of directors or partners",
+      "src": "ans.people"
+     },
+     {
+      "label": "Director or partner KYC",
+      "src": "doc:pan|aadhaar|kyc|photo"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Registered office",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Office ownership",
+      "src": "ans.office"
+     },
+     {
+      "label": "Office proof",
+      "src": "doc:address|rent|office|electric|bill"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-23",
+  "category": "Company & LLP registration",
+  "name": "Startup India recognition",
+  "base_fee": 4500,
+  "sla_days": 8,
+  "checklist": [
+   "Certificate of incorporation",
+   "Pitch deck or business description",
+   "Founder details"
+  ],
+  "description": "Startup India recognition. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "names",
+    "label": "Two or three proposed names, in order of preference",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "objects",
+    "label": "Main business objects",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "capital",
+    "label": "Proposed capital (₹)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "Number of directors or partners",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "office",
+    "label": "Registered office",
+    "type": "select",
+    "options": [
+     "Owned",
+     "Rented",
+     "Family property",
+     "Co-working"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Certificate of incorporation",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Pitch deck or business description",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Founder details",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents and KYC verified",
+   "Name approval applied for",
+   "Incorporation form filed on the MCA portal",
+   "Registration certificate received",
+   "PAN and TAN allotted",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company name and objects",
+    "fields": [
+     {
+      "label": "Proposed names",
+      "src": "ans.names"
+     },
+     {
+      "label": "Main objects",
+      "src": "ans.objects"
+     },
+     {
+      "label": "Company type",
+      "src": "firm.company_type"
+     }
+    ]
+   },
+   {
+    "section": "Capital and people",
+    "fields": [
+     {
+      "label": "Proposed capital (₹)",
+      "src": "ans.capital"
+     },
+     {
+      "label": "Number of directors or partners",
+      "src": "ans.people"
+     },
+     {
+      "label": "Director or partner KYC",
+      "src": "doc:pan|aadhaar|kyc|photo"
+     },
+     {
+      "label": "Mobile and email",
+      "src": "secret"
+     }
+    ]
+   },
+   {
+    "section": "Registered office",
+    "fields": [
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City",
+      "src": "firm.city"
+     },
+     {
+      "label": "State",
+      "src": "firm.state"
+     },
+     {
+      "label": "PIN code",
+      "src": "firm.pincode"
+     },
+     {
+      "label": "Office ownership",
+      "src": "ans.office"
+     },
+     {
+      "label": "Office proof",
+      "src": "doc:address|rent|office|electric|bill"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-24",
+  "category": "Trademark & brand",
+  "name": "Trademark registration",
+  "base_fee": 6500,
+  "sla_days": 10,
+  "checklist": [
+   "Applicant PAN or ID",
+   "Logo file",
+   "Business proof"
+  ],
+  "description": "Trademark registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "brand",
+    "label": "Brand name or wordmark",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "tmclass",
+    "label": "Business area",
+    "type": "select",
+    "options": [
+     "Clothing",
+     "Food and beverages",
+     "Software and IT",
+     "Education",
+     "Health and beauty",
+     "Services",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "applicant",
+    "label": "Applicant type",
+    "type": "select",
+    "options": [
+     "Individual",
+     "Company",
+     "LLP",
+     "Startup"
+    ],
+    "required": true
+   },
+   {
+    "key": "used",
+    "label": "Is the brand already in use?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "goods",
+    "label": "Goods or services the brand will cover",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "brand_tagline",
+    "label": "Tagline, if you want it covered",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Applicant PAN or ID",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Logo file",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Business proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Brand search and class selection",
+   "Documents verified",
+   "Application filed on the trademark portal",
+   "Application number received",
+   "Examination report handled",
+   "Published in the trademark journal",
+   "Registration certificate shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Applicant",
+    "fields": [
+     {
+      "label": "Applicant name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Applicant type",
+      "src": "ans.applicant"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and state",
+      "src": "firm.city"
+     },
+     {
+      "label": "ID proof",
+      "src": "doc:pan|aadhaar|id"
+     }
+    ]
+   },
+   {
+    "section": "Mark details",
+    "fields": [
+     {
+      "label": "Brand name",
+      "src": "ans.brand"
+     },
+     {
+      "label": "Business area (class)",
+      "src": "ans.tmclass"
+     },
+     {
+      "label": "Goods or services",
+      "src": "ans.goods"
+     },
+     {
+      "label": "Already in use?",
+      "src": "ans.used"
+     },
+     {
+      "label": "Logo file",
+      "src": "doc:logo|brand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-25",
+  "category": "Trademark & brand",
+  "name": "Logo and brand mark registration",
+  "base_fee": 7000,
+  "sla_days": 10,
+  "checklist": [
+   "Logo file (high quality)",
+   "Applicant ID proof",
+   "Proof of use (if already used)"
+  ],
+  "description": "Logo and brand mark registration. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "brand",
+    "label": "Brand name or wordmark",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "tmclass",
+    "label": "Business area",
+    "type": "select",
+    "options": [
+     "Clothing",
+     "Food and beverages",
+     "Software and IT",
+     "Education",
+     "Health and beauty",
+     "Services",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "applicant",
+    "label": "Applicant type",
+    "type": "select",
+    "options": [
+     "Individual",
+     "Company",
+     "LLP",
+     "Startup"
+    ],
+    "required": true
+   },
+   {
+    "key": "used",
+    "label": "Is the brand already in use?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "goods",
+    "label": "Goods or services the brand will cover",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "logo_kind",
+    "label": "What are you registering?",
+    "type": "select",
+    "options": [
+     "Logo only",
+     "Logo with name",
+     "Tagline"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Logo file (high quality)",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Applicant ID proof",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Proof of use (if already used)",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Logo files and usage checked",
+   "Search and class selection",
+   "Device mark application filed",
+   "Application number received",
+   "Examination report handled",
+   "Registration certificate shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Applicant",
+    "fields": [
+     {
+      "label": "Applicant name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Applicant type",
+      "src": "ans.applicant"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and state",
+      "src": "firm.city"
+     },
+     {
+      "label": "ID proof",
+      "src": "doc:pan|aadhaar|id"
+     }
+    ]
+   },
+   {
+    "section": "Mark details",
+    "fields": [
+     {
+      "label": "Brand name",
+      "src": "ans.brand"
+     },
+     {
+      "label": "Business area (class)",
+      "src": "ans.tmclass"
+     },
+     {
+      "label": "Goods or services",
+      "src": "ans.goods"
+     },
+     {
+      "label": "Already in use?",
+      "src": "ans.used"
+     },
+     {
+      "label": "Logo file",
+      "src": "doc:logo|brand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-26",
+  "category": "Trademark & brand",
+  "name": "Trademark objection reply",
+  "base_fee": 5000,
+  "sla_days": 7,
+  "checklist": [
+   "Examination report copy",
+   "Application details",
+   "Proof of use"
+  ],
+  "description": "Trademark objection reply. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "brand",
+    "label": "Brand name or wordmark",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "tmclass",
+    "label": "Business area",
+    "type": "select",
+    "options": [
+     "Clothing",
+     "Food and beverages",
+     "Software and IT",
+     "Education",
+     "Health and beauty",
+     "Services",
+     "Other"
+    ],
+    "required": true
+   },
+   {
+    "key": "applicant",
+    "label": "Applicant type",
+    "type": "select",
+    "options": [
+     "Individual",
+     "Company",
+     "LLP",
+     "Startup"
+    ],
+    "required": true
+   },
+   {
+    "key": "used",
+    "label": "Is the brand already in use?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "required": true
+   },
+   {
+    "key": "goods",
+    "label": "Goods or services the brand will cover",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Examination report copy",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Application details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Proof of use",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Brand search and class selection",
+   "Documents verified",
+   "Application filed on the trademark portal",
+   "Application number received",
+   "Examination and objections handled",
+   "Registration certificate shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Applicant",
+    "fields": [
+     {
+      "label": "Applicant name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Applicant type",
+      "src": "ans.applicant"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     },
+     {
+      "label": "City and state",
+      "src": "firm.city"
+     },
+     {
+      "label": "ID proof",
+      "src": "doc:pan|aadhaar|id"
+     }
+    ]
+   },
+   {
+    "section": "Mark details",
+    "fields": [
+     {
+      "label": "Brand name",
+      "src": "ans.brand"
+     },
+     {
+      "label": "Business area (class)",
+      "src": "ans.tmclass"
+     },
+     {
+      "label": "Goods or services",
+      "src": "ans.goods"
+     },
+     {
+      "label": "Already in use?",
+      "src": "ans.used"
+     },
+     {
+      "label": "Logo file",
+      "src": "doc:logo|brand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-27",
+  "category": "ROC compliance",
+  "name": "Annual ROC filing (AOC-4 and MGT-7)",
+  "base_fee": 8000,
+  "sla_days": 10,
+  "checklist": [
+   "Audited financials",
+   "AGM minutes",
+   "Director list"
+  ],
+  "description": "Annual ROC filing (AOC-4 and MGT-7). Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "cin",
+    "label": "CIN or LLPIN",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "fy",
+    "label": "Financial year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "agm",
+    "label": "Has the AGM or partners meeting been held?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "Not applicable"
+    ],
+    "required": true
+   },
+   {
+    "key": "audit",
+    "label": "Are audited accounts ready?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "In progress"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Audited financials",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "AGM minutes",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Director list",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Forms prepared",
+   "Forms filed on the MCA portal",
+   "Payment of fees done",
+   "Acknowledgement received",
+   "Final copies shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Company",
+    "fields": [
+     {
+      "label": "CIN or LLPIN",
+      "src": "ans.cin"
+     },
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Registered office",
+      "src": "firm.address"
+     },
+     {
+      "label": "Financial year",
+      "src": "ans.fy"
+     }
+    ]
+   },
+   {
+    "section": "Filing details",
+    "fields": [
+     {
+      "label": "AGM or meeting held",
+      "src": "ans.agm"
+     },
+     {
+      "label": "Audited accounts ready",
+      "src": "ans.audit"
+     },
+     {
+      "label": "Financial statements",
+      "src": "doc:audit|financial|balance|profit"
+     },
+     {
+      "label": "Meeting minutes and director list",
+      "src": "doc:minute|agm|director|list"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-28",
+  "category": "ROC compliance",
+  "name": "Director KYC (DIR-3 KYC)",
+  "base_fee": 700,
+  "sla_days": 2,
+  "checklist": [
+   "Director PAN",
+   "Aadhaar",
+   "Mobile and email proof"
+  ],
+  "description": "Director KYC (DIR-3 KYC). Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "cin",
+    "label": "CIN or LLPIN",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "fy",
+    "label": "Financial year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "agm",
+    "label": "Has the AGM or partners meeting been held?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "Not applicable"
+    ],
+    "required": true
+   },
+   {
+    "key": "audit",
+    "label": "Are audited accounts ready?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "In progress"
+    ],
+    "required": true
+   },
+   {
+    "key": "din",
+    "label": "DIN",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Director PAN",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Aadhaar",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Mobile and email proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "DIR-3 KYC filed",
+   "Acknowledgement received",
+   "Confirmation shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Company",
+    "fields": [
+     {
+      "label": "CIN or LLPIN",
+      "src": "ans.cin"
+     },
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Registered office",
+      "src": "firm.address"
+     },
+     {
+      "label": "Financial year",
+      "src": "ans.fy"
+     }
+    ]
+   },
+   {
+    "section": "Filing details",
+    "fields": [
+     {
+      "label": "AGM or meeting held",
+      "src": "ans.agm"
+     },
+     {
+      "label": "Audited accounts ready",
+      "src": "ans.audit"
+     },
+     {
+      "label": "Financial statements",
+      "src": "doc:audit|financial|balance|profit"
+     },
+     {
+      "label": "Meeting minutes and director list",
+      "src": "doc:minute|agm|director|list"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-29",
+  "category": "ROC compliance",
+  "name": "Change of directors or registered office",
+  "base_fee": 4500,
+  "sla_days": 7,
+  "checklist": [
+   "Board resolution",
+   "Director consent",
+   "New address proof"
+  ],
+  "description": "Change of directors or registered office. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "cin",
+    "label": "CIN or LLPIN",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "fy",
+    "label": "Financial year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "agm",
+    "label": "Has the AGM or partners meeting been held?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "Not applicable"
+    ],
+    "required": true
+   },
+   {
+    "key": "audit",
+    "label": "Are audited accounts ready?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "In progress"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Board resolution",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Director consent",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "New address proof",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Forms prepared",
+   "Forms filed on the MCA portal",
+   "Payment of fees done",
+   "Acknowledgement received",
+   "Final copies shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company",
+    "fields": [
+     {
+      "label": "CIN or LLPIN",
+      "src": "ans.cin"
+     },
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Registered office",
+      "src": "firm.address"
+     },
+     {
+      "label": "Financial year",
+      "src": "ans.fy"
+     }
+    ]
+   },
+   {
+    "section": "Filing details",
+    "fields": [
+     {
+      "label": "AGM or meeting held",
+      "src": "ans.agm"
+     },
+     {
+      "label": "Audited accounts ready",
+      "src": "ans.audit"
+     },
+     {
+      "label": "Financial statements",
+      "src": "doc:audit|financial|balance|profit"
+     },
+     {
+      "label": "Meeting minutes and director list",
+      "src": "doc:minute|agm|director|list"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-30",
+  "category": "ROC compliance",
+  "name": "Share allotment and capital increase",
+  "base_fee": 6000,
+  "sla_days": 8,
+  "checklist": [
+   "Board resolution",
+   "Shareholder details",
+   "Valuation report"
+  ],
+  "description": "Share allotment and capital increase. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "cin",
+    "label": "CIN or LLPIN",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "fy",
+    "label": "Financial year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "agm",
+    "label": "Has the AGM or partners meeting been held?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "Not applicable"
+    ],
+    "required": true
+   },
+   {
+    "key": "audit",
+    "label": "Are audited accounts ready?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "In progress"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Board resolution",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Shareholder details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Valuation report",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Forms prepared",
+   "Forms filed on the MCA portal",
+   "Payment of fees done",
+   "Acknowledgement received",
+   "Final copies shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Company",
+    "fields": [
+     {
+      "label": "CIN or LLPIN",
+      "src": "ans.cin"
+     },
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Registered office",
+      "src": "firm.address"
+     },
+     {
+      "label": "Financial year",
+      "src": "ans.fy"
+     }
+    ]
+   },
+   {
+    "section": "Filing details",
+    "fields": [
+     {
+      "label": "AGM or meeting held",
+      "src": "ans.agm"
+     },
+     {
+      "label": "Audited accounts ready",
+      "src": "ans.audit"
+     },
+     {
+      "label": "Financial statements",
+      "src": "doc:audit|financial|balance|profit"
+     },
+     {
+      "label": "Meeting minutes and director list",
+      "src": "doc:minute|agm|director|list"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-31",
+  "category": "ROC compliance",
+  "name": "LLP annual filing (Form 8 and 11)",
+  "base_fee": 4500,
+  "sla_days": 7,
+  "checklist": [
+   "Statement of accounts",
+   "Partner list",
+   "Previous filings"
+  ],
+  "description": "LLP annual filing (Form 8 and 11). Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "cin",
+    "label": "CIN or LLPIN",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "fy",
+    "label": "Financial year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "agm",
+    "label": "Has the AGM or partners meeting been held?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "Not applicable"
+    ],
+    "required": true
+   },
+   {
+    "key": "audit",
+    "label": "Are audited accounts ready?",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No",
+     "In progress"
+    ],
+    "required": true
+   },
+   {
+    "key": "doc0",
+    "label": "Statement of accounts",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Partner list",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Previous filings",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Documents received and checked",
+   "Forms prepared",
+   "Forms filed on the MCA portal",
+   "Payment of fees done",
+   "Acknowledgement received",
+   "Final copies shared"
+  ],
+  "renewable": "annual",
+  "portal": [
+   {
+    "section": "Company",
+    "fields": [
+     {
+      "label": "CIN or LLPIN",
+      "src": "ans.cin"
+     },
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Registered office",
+      "src": "firm.address"
+     },
+     {
+      "label": "Financial year",
+      "src": "ans.fy"
+     }
+    ]
+   },
+   {
+    "section": "Filing details",
+    "fields": [
+     {
+      "label": "AGM or meeting held",
+      "src": "ans.agm"
+     },
+     {
+      "label": "Audited accounts ready",
+      "src": "ans.audit"
+     },
+     {
+      "label": "Financial statements",
+      "src": "doc:audit|financial|balance|profit"
+     },
+     {
+      "label": "Meeting minutes and director list",
+      "src": "doc:minute|agm|director|list"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-32",
+  "category": "Legal documentation",
+  "name": "Founders and shareholders agreement",
+  "base_fee": 12000,
+  "sla_days": 10,
+  "checklist": [
+   "Shareholding details",
+   "Roles and vesting terms",
+   "Exit terms"
+  ],
+  "description": "Founders and shareholders agreement. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "parties",
+    "label": "Parties involved, with their roles",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "terms",
+    "label": "Key terms you want covered",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "effective",
+    "label": "Effective date",
+    "type": "date",
+    "required": false
+   },
+   {
+    "key": "jurisdiction",
+    "label": "City of jurisdiction",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "founders",
+    "label": "Number of founders",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "vesting",
+    "label": "Vesting terms, if any",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Shareholding details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Roles and vesting terms",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Exit terms",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Facts and requirements confirmed",
+   "First draft prepared",
+   "Client comments taken",
+   "Final draft ready",
+   "Signed copies or stamp paper arranged",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Agreement details",
+    "fields": [
+     {
+      "label": "Parties and roles",
+      "src": "ans.parties"
+     },
+     {
+      "label": "Key terms",
+      "src": "ans.terms"
+     },
+     {
+      "label": "Effective date",
+      "src": "ans.effective"
+     },
+     {
+      "label": "Jurisdiction",
+      "src": "ans.jurisdiction"
+     },
+     {
+      "label": "Supporting documents",
+      "src": "doc:agreement|draft|deed|notice|contract"
+     }
+    ]
+   },
+   {
+    "section": "Client",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-33",
+  "category": "Legal documentation",
+  "name": "Employment and consultant agreements",
+  "base_fee": 3500,
+  "sla_days": 5,
+  "checklist": [
+   "Role description",
+   "Compensation terms",
+   "Notice period"
+  ],
+  "description": "Employment and consultant agreements. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "parties",
+    "label": "Parties involved, with their roles",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "terms",
+    "label": "Key terms you want covered",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "effective",
+    "label": "Effective date",
+    "type": "date",
+    "required": false
+   },
+   {
+    "key": "jurisdiction",
+    "label": "City of jurisdiction",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Role description",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Compensation terms",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Notice period",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Facts and requirements confirmed",
+   "First draft prepared",
+   "Client comments taken",
+   "Final draft ready",
+   "Signed copies or stamp paper arranged",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Agreement details",
+    "fields": [
+     {
+      "label": "Parties and roles",
+      "src": "ans.parties"
+     },
+     {
+      "label": "Key terms",
+      "src": "ans.terms"
+     },
+     {
+      "label": "Effective date",
+      "src": "ans.effective"
+     },
+     {
+      "label": "Jurisdiction",
+      "src": "ans.jurisdiction"
+     },
+     {
+      "label": "Supporting documents",
+      "src": "doc:agreement|draft|deed|notice|contract"
+     }
+    ]
+   },
+   {
+    "section": "Client",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-34",
+  "category": "Legal documentation",
+  "name": "Rental and lease agreement",
+  "base_fee": 2500,
+  "sla_days": 3,
+  "checklist": [
+   "Property details",
+   "Owner and tenant ID",
+   "Rent and deposit terms"
+  ],
+  "description": "Rental and lease agreement. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "parties",
+    "label": "Parties involved, with their roles",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "terms",
+    "label": "Key terms you want covered",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "effective",
+    "label": "Effective date",
+    "type": "date",
+    "required": false
+   },
+   {
+    "key": "jurisdiction",
+    "label": "City of jurisdiction",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Property details",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Owner and tenant ID",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Rent and deposit terms",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Facts and requirements confirmed",
+   "First draft prepared",
+   "Client comments taken",
+   "Final draft ready",
+   "Signed copies or stamp paper arranged",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Agreement details",
+    "fields": [
+     {
+      "label": "Parties and roles",
+      "src": "ans.parties"
+     },
+     {
+      "label": "Key terms",
+      "src": "ans.terms"
+     },
+     {
+      "label": "Effective date",
+      "src": "ans.effective"
+     },
+     {
+      "label": "Jurisdiction",
+      "src": "ans.jurisdiction"
+     },
+     {
+      "label": "Supporting documents",
+      "src": "doc:agreement|draft|deed|notice|contract"
+     }
+    ]
+   },
+   {
+    "section": "Client",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-35",
+  "category": "Legal documentation",
+  "name": "Legal notice drafting and reply",
+  "base_fee": 4000,
+  "sla_days": 5,
+  "checklist": [
+   "Facts summary",
+   "Relevant documents",
+   "Relief sought"
+  ],
+  "description": "Legal notice drafting and reply. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "parties",
+    "label": "Parties involved, with their roles",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "terms",
+    "label": "Key terms you want covered",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "effective",
+    "label": "Effective date",
+    "type": "date",
+    "required": false
+   },
+   {
+    "key": "jurisdiction",
+    "label": "City of jurisdiction",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Facts summary",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Relevant documents",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Relief sought",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Facts and requirements confirmed",
+   "First draft prepared",
+   "Client comments taken",
+   "Final draft ready",
+   "Signed copies or stamp paper arranged",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Agreement details",
+    "fields": [
+     {
+      "label": "Parties and roles",
+      "src": "ans.parties"
+     },
+     {
+      "label": "Key terms",
+      "src": "ans.terms"
+     },
+     {
+      "label": "Effective date",
+      "src": "ans.effective"
+     },
+     {
+      "label": "Jurisdiction",
+      "src": "ans.jurisdiction"
+     },
+     {
+      "label": "Supporting documents",
+      "src": "doc:agreement|draft|deed|notice|contract"
+     }
+    ]
+   },
+   {
+    "section": "Client",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-36",
+  "category": "Legal documentation",
+  "name": "Contract review",
+  "base_fee": 5000,
+  "sla_days": 5,
+  "checklist": [
+   "Draft contract",
+   "Key concerns",
+   "Counterparty details"
+  ],
+  "description": "Contract review. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "parties",
+    "label": "Parties involved, with their roles",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "terms",
+    "label": "Key terms you want covered",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "effective",
+    "label": "Effective date",
+    "type": "date",
+    "required": false
+   },
+   {
+    "key": "jurisdiction",
+    "label": "City of jurisdiction",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Draft contract",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Key concerns",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Counterparty details",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Facts and requirements confirmed",
+   "First draft prepared",
+   "Client comments taken",
+   "Final draft ready",
+   "Signed copies or stamp paper arranged",
+   "Final documents shared"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Agreement details",
+    "fields": [
+     {
+      "label": "Parties and roles",
+      "src": "ans.parties"
+     },
+     {
+      "label": "Key terms",
+      "src": "ans.terms"
+     },
+     {
+      "label": "Effective date",
+      "src": "ans.effective"
+     },
+     {
+      "label": "Jurisdiction",
+      "src": "ans.jurisdiction"
+     },
+     {
+      "label": "Supporting documents",
+      "src": "doc:agreement|draft|deed|notice|contract"
+     }
+    ]
+   },
+   {
+    "section": "Client",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Address",
+      "src": "firm.address"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-37",
+  "category": "Valuation & advisory",
+  "name": "Business valuation",
+  "base_fee": 25000,
+  "sla_days": 15,
+  "checklist": [
+   "Three-year financials",
+   "Projections",
+   "Shareholding details"
+  ],
+  "description": "Business valuation. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "purpose",
+    "label": "Purpose of the work",
+    "type": "select",
+    "options": [
+     "Fundraising",
+     "Share transfer",
+     "Tax",
+     "Regulatory",
+     "Internal planning"
+    ],
+    "required": true
+   },
+   {
+    "key": "valdate",
+    "label": "Valuation date",
+    "type": "date",
+    "required": true
+   },
+   {
+    "key": "shares",
+    "label": "Number of shares or units",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Three-year financials",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Projections",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Shareholding details",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Data and assumptions confirmed",
+   "Model prepared",
+   "Draft report reviewed",
+   "Final report issued"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Engagement",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Purpose",
+      "src": "ans.purpose"
+     },
+     {
+      "label": "Valuation date",
+      "src": "ans.valdate"
+     },
+     {
+      "label": "Shares or units",
+      "src": "ans.shares"
+     }
+    ]
+   },
+   {
+    "section": "Data",
+    "fields": [
+     {
+      "label": "Financials",
+      "src": "doc:financial|statement|profit|balance"
+     },
+     {
+      "label": "Projections or model",
+      "src": "doc:projection|model|pitch"
+     },
+     {
+      "label": "Cap table",
+      "src": "doc:cap|share"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-38",
+  "category": "Valuation & advisory",
+  "name": "Startup fundraising readiness review",
+  "base_fee": 18000,
+  "sla_days": 12,
+  "checklist": [
+   "Pitch deck",
+   "Cap table",
+   "Financial model"
+  ],
+  "description": "Startup fundraising readiness review. Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "purpose",
+    "label": "Purpose of the work",
+    "type": "select",
+    "options": [
+     "Fundraising",
+     "Share transfer",
+     "Tax",
+     "Regulatory",
+     "Internal planning"
+    ],
+    "required": true
+   },
+   {
+    "key": "valdate",
+    "label": "Valuation date",
+    "type": "date",
+    "required": true
+   },
+   {
+    "key": "shares",
+    "label": "Number of shares or units",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Pitch deck",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Cap table",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "Financial model",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Data and assumptions confirmed",
+   "Model prepared",
+   "Draft report reviewed",
+   "Final report issued"
+  ],
+  "renewable": null,
+  "portal": [
+   {
+    "section": "Engagement",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Purpose",
+      "src": "ans.purpose"
+     },
+     {
+      "label": "Valuation date",
+      "src": "ans.valdate"
+     },
+     {
+      "label": "Shares or units",
+      "src": "ans.shares"
+     }
+    ]
+   },
+   {
+    "section": "Data",
+    "fields": [
+     {
+      "label": "Financials",
+      "src": "doc:financial|statement|profit|balance"
+     },
+     {
+      "label": "Projections or model",
+      "src": "doc:projection|model|pitch"
+     },
+     {
+      "label": "Cap table",
+      "src": "doc:cap|share"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "svc-39",
+  "category": "Valuation & advisory",
+  "name": "Virtual CFO advisory (monthly)",
+  "base_fee": 15000,
+  "sla_days": 30,
+  "checklist": [
+   "Books of accounts",
+   "Business plan",
+   "MIS format needed"
+  ],
+  "description": "Virtual CFO advisory (monthly). Your CA is matched to your firm and location, works through a tracked checklist, and you approve the result before it is final.",
+  "form_fields": [
+   {
+    "key": "purpose",
+    "label": "Purpose of the work",
+    "type": "select",
+    "options": [
+     "Fundraising",
+     "Share transfer",
+     "Tax",
+     "Regulatory",
+     "Internal planning"
+    ],
+    "required": true
+   },
+   {
+    "key": "valdate",
+    "label": "Valuation date",
+    "type": "date",
+    "required": true
+   },
+   {
+    "key": "shares",
+    "label": "Number of shares or units",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "doc0",
+    "label": "Books of accounts",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc1",
+    "label": "Business plan",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "doc2",
+    "label": "MIS format needed",
+    "type": "file",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Data and assumptions confirmed",
+   "Model prepared",
+   "Draft report reviewed",
+   "Final report issued"
+  ],
+  "renewable": "monthly",
+  "portal": [
+   {
+    "section": "Engagement",
+    "fields": [
+     {
+      "label": "Company name",
+      "src": "firm.company_name"
+     },
+     {
+      "label": "Purpose",
+      "src": "ans.purpose"
+     },
+     {
+      "label": "Valuation date",
+      "src": "ans.valdate"
+     },
+     {
+      "label": "Shares or units",
+      "src": "ans.shares"
+     }
+    ]
+   },
+   {
+    "section": "Data",
+    "fields": [
+     {
+      "label": "Financials",
+      "src": "doc:financial|statement|profit|balance"
+     },
+     {
+      "label": "Projections or model",
+      "src": "doc:projection|model|pitch"
+     },
+     {
+      "label": "Cap table",
+      "src": "doc:cap|share"
+     }
+    ]
+   }
+  ]
+ }
+]

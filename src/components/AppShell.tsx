@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   LayoutDashboard, Megaphone, UserPlus, Wallet, GraduationCap, Users, Briefcase, Settings,
   TrendingUp, Sparkles, MoreHorizontal,
-  BarChart3, Activity, CircleDot, ShieldCheck, Landmark,
+  BarChart3, Activity, CircleDot, ShieldCheck, Landmark, FileCheck2,
 } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import backdrop from "@/assets/backdrop-infinity.jpg.asset.json";
@@ -20,6 +20,7 @@ export const menu = [
   { title: "Academic", url: "/academic", icon: GraduationCap },
   { title: "HR", url: "/hr", icon: Users },
   { title: "Directors", url: "/directors", icon: Landmark },
+  { title: "Compliance", url: "/compliance", icon: FileCheck2 },
   { title: "Workspace", url: "/workspace", icon: Briefcase },
   { title: "Settings", url: "/settings", icon: Settings },
 ] as const;

@@ -16,6 +16,7 @@ const tones: Record<string, string> = {
   "/academic": "violet",
   "/hr": "teal",
   "/directors": "slate",
+  "/compliance": "pink",
   "/workspace": "orange",
   "/settings": "slate",
 };

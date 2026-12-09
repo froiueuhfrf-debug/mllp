@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcademicRouteImport } from './routes/academic'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdmissionRouteImport } from './routes/admission'
+import { Route as ComplianceRouteImport } from './routes/compliance'
 import { Route as DirectorsRouteImport } from './routes/directors'
 import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as HrRouteImport } from './routes/hr'
@@ -50,6 +51,11 @@ import { Route as AdmissionFollowUpRouteImport } from './routes/admission.follow
 import { Route as AdmissionFormBuilderRouteImport } from './routes/admission.form-builder'
 import { Route as AdmissionLeadsRouteImport } from './routes/admission.leads'
 import { Route as AgentIdRouteImport } from './routes/agent.$id'
+import { Route as ComplianceIndexRouteImport } from './routes/compliance.index'
+import { Route as ComplianceNotificationsRouteImport } from './routes/compliance.notifications'
+import { Route as ComplianceOnboardingRouteImport } from './routes/compliance.onboarding'
+import { Route as ComplianceProfileRouteImport } from './routes/compliance.profile'
+import { Route as ComplianceRequestsRouteImport } from './routes/compliance.requests'
 import { Route as DirectorsIndexRouteImport } from './routes/directors.index'
 import { Route as DirectorsActivityRouteImport } from './routes/directors.activity'
 import { Route as DirectorsApprovalsRouteImport } from './routes/directors.approvals'
@@ -82,6 +88,7 @@ import { Route as AdmissionCallCenterLeadsRouteImport } from './routes/admission
 import { Route as AdmissionCallCenterMyLeadsRouteImport } from './routes/admission.call-center.my-leads'
 import { Route as AdmissionCallCenterReportsRouteImport } from './routes/admission.call-center.reports'
 import { Route as AdmissionCallCenterUploadRouteImport } from './routes/admission.call-center.upload'
+import { Route as ComplianceRequestIdRouteImport } from './routes/compliance.request.$id'
 import { Route as DirectorsSkillaiIndexRouteImport } from './routes/directors.skillai.index'
 import { Route as DirectorsSkillaiSplatRouteImport } from './routes/directors.skillai.$'
 
@@ -103,6 +110,11 @@ const AdminRoute = AdminRouteImport.update({
 const AdmissionRoute = AdmissionRouteImport.update({
   id: '/admission',
   path: '/admission',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplianceRoute = ComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DirectorsRoute = DirectorsRouteImport.update({
@@ -291,6 +303,31 @@ const AgentIdRoute = AgentIdRouteImport.update({
   path: '/agent/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplianceIndexRoute = ComplianceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ComplianceRoute,
+} as any)
+const ComplianceNotificationsRoute = ComplianceNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => ComplianceRoute,
+} as any)
+const ComplianceOnboardingRoute = ComplianceOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => ComplianceRoute,
+} as any)
+const ComplianceProfileRoute = ComplianceProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => ComplianceRoute,
+} as any)
+const ComplianceRequestsRoute = ComplianceRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => ComplianceRoute,
+} as any)
 const DirectorsIndexRoute = DirectorsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -457,6 +494,11 @@ const AdmissionCallCenterUploadRoute =
     path: '/upload',
     getParentRoute: () => AdmissionCallCenterRoute,
   } as any)
+const ComplianceRequestIdRoute = ComplianceRequestIdRouteImport.update({
+  id: '/request/$id',
+  path: '/request/$id',
+  getParentRoute: () => ComplianceRoute,
+} as any)
 const DirectorsSkillaiIndexRoute = DirectorsSkillaiIndexRouteImport.update({
   id: '/skillai/',
   path: '/skillai/',
@@ -473,6 +515,7 @@ export interface FileRoutesByFullPath {
   '/academic': typeof AcademicRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/admission': typeof AdmissionRouteWithChildren
+  '/compliance': typeof ComplianceRouteWithChildren
   '/directors': typeof DirectorsRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
   '/hr': typeof HrRoute
@@ -507,6 +550,10 @@ export interface FileRoutesByFullPath {
   '/admission/form-builder': typeof AdmissionFormBuilderRoute
   '/admission/leads': typeof AdmissionLeadsRoute
   '/agent/$id': typeof AgentIdRoute
+  '/compliance/notifications': typeof ComplianceNotificationsRoute
+  '/compliance/onboarding': typeof ComplianceOnboardingRoute
+  '/compliance/profile': typeof ComplianceProfileRoute
+  '/compliance/requests': typeof ComplianceRequestsRoute
   '/directors/activity': typeof DirectorsActivityRoute
   '/directors/approvals': typeof DirectorsApprovalsRoute
   '/directors/departments': typeof DirectorsDepartmentsRoute
@@ -529,6 +576,7 @@ export interface FileRoutesByFullPath {
   '/academic/': typeof AcademicIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/admission/': typeof AdmissionIndexRoute
+  '/compliance/': typeof ComplianceIndexRoute
   '/directors/': typeof DirectorsIndexRoute
   '/finance/': typeof FinanceIndexRoute
   '/academic/notes/$moduleId': typeof AcademicNotesModuleIdRoute
@@ -539,6 +587,7 @@ export interface FileRoutesByFullPath {
   '/admission/call-center/my-leads': typeof AdmissionCallCenterMyLeadsRoute
   '/admission/call-center/reports': typeof AdmissionCallCenterReportsRoute
   '/admission/call-center/upload': typeof AdmissionCallCenterUploadRoute
+  '/compliance/request/$id': typeof ComplianceRequestIdRoute
   '/directors/skillai/$': typeof DirectorsSkillaiSplatRoute
   '/academic/notes/': typeof AcademicNotesIndexRoute
   '/admission/agents/': typeof AdmissionAgentsIndexRoute
@@ -576,6 +625,10 @@ export interface FileRoutesByTo {
   '/admission/form-builder': typeof AdmissionFormBuilderRoute
   '/admission/leads': typeof AdmissionLeadsRoute
   '/agent/$id': typeof AgentIdRoute
+  '/compliance/notifications': typeof ComplianceNotificationsRoute
+  '/compliance/onboarding': typeof ComplianceOnboardingRoute
+  '/compliance/profile': typeof ComplianceProfileRoute
+  '/compliance/requests': typeof ComplianceRequestsRoute
   '/directors/activity': typeof DirectorsActivityRoute
   '/directors/approvals': typeof DirectorsApprovalsRoute
   '/directors/departments': typeof DirectorsDepartmentsRoute
@@ -598,6 +651,7 @@ export interface FileRoutesByTo {
   '/academic': typeof AcademicIndexRoute
   '/admin': typeof AdminIndexRoute
   '/admission': typeof AdmissionIndexRoute
+  '/compliance': typeof ComplianceIndexRoute
   '/directors': typeof DirectorsIndexRoute
   '/finance': typeof FinanceIndexRoute
   '/academic/notes/$moduleId': typeof AcademicNotesModuleIdRoute
@@ -608,6 +662,7 @@ export interface FileRoutesByTo {
   '/admission/call-center/my-leads': typeof AdmissionCallCenterMyLeadsRoute
   '/admission/call-center/reports': typeof AdmissionCallCenterReportsRoute
   '/admission/call-center/upload': typeof AdmissionCallCenterUploadRoute
+  '/compliance/request/$id': typeof ComplianceRequestIdRoute
   '/directors/skillai/$': typeof DirectorsSkillaiSplatRoute
   '/academic/notes': typeof AcademicNotesIndexRoute
   '/admission/agents': typeof AdmissionAgentsIndexRoute
@@ -620,6 +675,7 @@ export interface FileRoutesById {
   '/academic': typeof AcademicRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/admission': typeof AdmissionRouteWithChildren
+  '/compliance': typeof ComplianceRouteWithChildren
   '/directors': typeof DirectorsRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
   '/hr': typeof HrRoute
@@ -654,6 +710,10 @@ export interface FileRoutesById {
   '/admission/form-builder': typeof AdmissionFormBuilderRoute
   '/admission/leads': typeof AdmissionLeadsRoute
   '/agent/$id': typeof AgentIdRoute
+  '/compliance/notifications': typeof ComplianceNotificationsRoute
+  '/compliance/onboarding': typeof ComplianceOnboardingRoute
+  '/compliance/profile': typeof ComplianceProfileRoute
+  '/compliance/requests': typeof ComplianceRequestsRoute
   '/directors/activity': typeof DirectorsActivityRoute
   '/directors/approvals': typeof DirectorsApprovalsRoute
   '/directors/departments': typeof DirectorsDepartmentsRoute
@@ -676,6 +736,7 @@ export interface FileRoutesById {
   '/academic/': typeof AcademicIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/admission/': typeof AdmissionIndexRoute
+  '/compliance/': typeof ComplianceIndexRoute
   '/directors/': typeof DirectorsIndexRoute
   '/finance/': typeof FinanceIndexRoute
   '/academic/notes/$moduleId': typeof AcademicNotesModuleIdRoute
@@ -686,6 +747,7 @@ export interface FileRoutesById {
   '/admission/call-center/my-leads': typeof AdmissionCallCenterMyLeadsRoute
   '/admission/call-center/reports': typeof AdmissionCallCenterReportsRoute
   '/admission/call-center/upload': typeof AdmissionCallCenterUploadRoute
+  '/compliance/request/$id': typeof ComplianceRequestIdRoute
   '/directors/skillai/$': typeof DirectorsSkillaiSplatRoute
   '/academic/notes/': typeof AcademicNotesIndexRoute
   '/admission/agents/': typeof AdmissionAgentsIndexRoute
@@ -699,6 +761,7 @@ export interface FileRouteTypes {
     | '/academic'
     | '/admin'
     | '/admission'
+    | '/compliance'
     | '/directors'
     | '/finance'
     | '/hr'
@@ -733,6 +796,10 @@ export interface FileRouteTypes {
     | '/admission/form-builder'
     | '/admission/leads'
     | '/agent/$id'
+    | '/compliance/notifications'
+    | '/compliance/onboarding'
+    | '/compliance/profile'
+    | '/compliance/requests'
     | '/directors/activity'
     | '/directors/approvals'
     | '/directors/departments'
@@ -755,6 +822,7 @@ export interface FileRouteTypes {
     | '/academic/'
     | '/admin/'
     | '/admission/'
+    | '/compliance/'
     | '/directors/'
     | '/finance/'
     | '/academic/notes/$moduleId'
@@ -765,6 +833,7 @@ export interface FileRouteTypes {
     | '/admission/call-center/my-leads'
     | '/admission/call-center/reports'
     | '/admission/call-center/upload'
+    | '/compliance/request/$id'
     | '/directors/skillai/$'
     | '/academic/notes/'
     | '/admission/agents/'
@@ -802,6 +871,10 @@ export interface FileRouteTypes {
     | '/admission/form-builder'
     | '/admission/leads'
     | '/agent/$id'
+    | '/compliance/notifications'
+    | '/compliance/onboarding'
+    | '/compliance/profile'
+    | '/compliance/requests'
     | '/directors/activity'
     | '/directors/approvals'
     | '/directors/departments'
@@ -824,6 +897,7 @@ export interface FileRouteTypes {
     | '/academic'
     | '/admin'
     | '/admission'
+    | '/compliance'
     | '/directors'
     | '/finance'
     | '/academic/notes/$moduleId'
@@ -834,6 +908,7 @@ export interface FileRouteTypes {
     | '/admission/call-center/my-leads'
     | '/admission/call-center/reports'
     | '/admission/call-center/upload'
+    | '/compliance/request/$id'
     | '/directors/skillai/$'
     | '/academic/notes'
     | '/admission/agents'
@@ -845,6 +920,7 @@ export interface FileRouteTypes {
     | '/academic'
     | '/admin'
     | '/admission'
+    | '/compliance'
     | '/directors'
     | '/finance'
     | '/hr'
@@ -879,6 +955,10 @@ export interface FileRouteTypes {
     | '/admission/form-builder'
     | '/admission/leads'
     | '/agent/$id'
+    | '/compliance/notifications'
+    | '/compliance/onboarding'
+    | '/compliance/profile'
+    | '/compliance/requests'
     | '/directors/activity'
     | '/directors/approvals'
     | '/directors/departments'
@@ -901,6 +981,7 @@ export interface FileRouteTypes {
     | '/academic/'
     | '/admin/'
     | '/admission/'
+    | '/compliance/'
     | '/directors/'
     | '/finance/'
     | '/academic/notes/$moduleId'
@@ -911,6 +992,7 @@ export interface FileRouteTypes {
     | '/admission/call-center/my-leads'
     | '/admission/call-center/reports'
     | '/admission/call-center/upload'
+    | '/compliance/request/$id'
     | '/directors/skillai/$'
     | '/academic/notes/'
     | '/admission/agents/'
@@ -923,6 +1005,7 @@ export interface RootRouteChildren {
   AcademicRoute: typeof AcademicRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   AdmissionRoute: typeof AdmissionRouteWithChildren
+  ComplianceRoute: typeof ComplianceRouteWithChildren
   DirectorsRoute: typeof DirectorsRouteWithChildren
   FinanceRoute: typeof FinanceRouteWithChildren
   HrRoute: typeof HrRoute
@@ -959,6 +1042,13 @@ declare module '@tanstack/react-router' {
       path: '/admission'
       fullPath: '/admission'
       preLoaderRoute: typeof AdmissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compliance': {
+      id: '/compliance'
+      path: '/compliance'
+      fullPath: '/compliance'
+      preLoaderRoute: typeof ComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/directors': {
@@ -1220,6 +1310,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compliance/': {
+      id: '/compliance/'
+      path: '/'
+      fullPath: '/compliance/'
+      preLoaderRoute: typeof ComplianceIndexRouteImport
+      parentRoute: typeof ComplianceRoute
+    }
+    '/compliance/notifications': {
+      id: '/compliance/notifications'
+      path: '/notifications'
+      fullPath: '/compliance/notifications'
+      preLoaderRoute: typeof ComplianceNotificationsRouteImport
+      parentRoute: typeof ComplianceRoute
+    }
+    '/compliance/onboarding': {
+      id: '/compliance/onboarding'
+      path: '/onboarding'
+      fullPath: '/compliance/onboarding'
+      preLoaderRoute: typeof ComplianceOnboardingRouteImport
+      parentRoute: typeof ComplianceRoute
+    }
+    '/compliance/profile': {
+      id: '/compliance/profile'
+      path: '/profile'
+      fullPath: '/compliance/profile'
+      preLoaderRoute: typeof ComplianceProfileRouteImport
+      parentRoute: typeof ComplianceRoute
+    }
+    '/compliance/requests': {
+      id: '/compliance/requests'
+      path: '/requests'
+      fullPath: '/compliance/requests'
+      preLoaderRoute: typeof ComplianceRequestsRouteImport
+      parentRoute: typeof ComplianceRoute
+    }
     '/directors/': {
       id: '/directors/'
       path: '/'
@@ -1444,6 +1569,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdmissionCallCenterUploadRouteImport
       parentRoute: typeof AdmissionCallCenterRoute
     }
+    '/compliance/request/$id': {
+      id: '/compliance/request/$id'
+      path: '/request/$id'
+      fullPath: '/compliance/request/$id'
+      preLoaderRoute: typeof ComplianceRequestIdRouteImport
+      parentRoute: typeof ComplianceRoute
+    }
     '/directors/skillai/': {
       id: '/directors/skillai/'
       path: '/skillai'
@@ -1613,6 +1745,28 @@ const AdmissionRouteWithChildren = AdmissionRoute._addFileChildren(
   AdmissionRouteChildren,
 )
 
+interface ComplianceRouteChildren {
+  ComplianceNotificationsRoute: typeof ComplianceNotificationsRoute
+  ComplianceOnboardingRoute: typeof ComplianceOnboardingRoute
+  ComplianceProfileRoute: typeof ComplianceProfileRoute
+  ComplianceRequestsRoute: typeof ComplianceRequestsRoute
+  ComplianceIndexRoute: typeof ComplianceIndexRoute
+  ComplianceRequestIdRoute: typeof ComplianceRequestIdRoute
+}
+
+const ComplianceRouteChildren: ComplianceRouteChildren = {
+  ComplianceNotificationsRoute: ComplianceNotificationsRoute,
+  ComplianceOnboardingRoute: ComplianceOnboardingRoute,
+  ComplianceProfileRoute: ComplianceProfileRoute,
+  ComplianceRequestsRoute: ComplianceRequestsRoute,
+  ComplianceIndexRoute: ComplianceIndexRoute,
+  ComplianceRequestIdRoute: ComplianceRequestIdRoute,
+}
+
+const ComplianceRouteWithChildren = ComplianceRoute._addFileChildren(
+  ComplianceRouteChildren,
+)
+
 interface DirectorsRouteChildren {
   DirectorsActivityRoute: typeof DirectorsActivityRoute
   DirectorsApprovalsRoute: typeof DirectorsApprovalsRoute
@@ -1683,6 +1837,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademicRoute: AcademicRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   AdmissionRoute: AdmissionRouteWithChildren,
+  ComplianceRoute: ComplianceRouteWithChildren,
   DirectorsRoute: DirectorsRouteWithChildren,
   FinanceRoute: FinanceRouteWithChildren,
   HrRoute: HrRoute,
