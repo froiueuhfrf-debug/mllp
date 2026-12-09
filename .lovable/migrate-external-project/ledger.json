@@ -1,0 +1,44 @@
+[
+ {
+  "capability": "code",
+  "source": "code archive admission-academy-hub-main.zip",
+  "outcome": "copied into project; assets re-hosted in this project",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "none (app_state shim over localStorage)",
+  "outcome": "no database in source",
+  "status": "not_applicable",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "browser localStorage + seed files",
+  "outcome": "seed data ships with code",
+  "status": "not_applicable",
+  "next_action": "none"
+ },
+ {
+  "capability": "auth",
+  "source": "none",
+  "outcome": "no sign-in in source",
+  "status": "not_applicable",
+  "next_action": "none"
+ },
+ {
+  "capability": "external providers / secrets / webhooks / schedules",
+  "source": "none detected",
+  "outcome": "none",
+  "status": "not_applicable",
+  "next_action": "none"
+ },
+ {
+  "capability": "verification",
+  "source": "-",
+  "outcome": "build OK, home dashboard renders with logo, backdrop and charts, no page errors",
+  "status": "verified",
+  "next_action": "optional: fix inherited failing tests"
+ }
+]
